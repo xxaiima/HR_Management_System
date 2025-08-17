@@ -1,0 +1,66 @@
+﻿@model HR.Models.Employee
+
+@{
+    ViewBag.Title = "Employee Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="employee-profile-card">
+    <div class="profile-header">
+        <div class="profile-avatar">
+            <span>@Model.Name.First()</span>
+        </div>
+        <div class="profile-info">
+            <h2>@Html.DisplayFor(model => model.Name)</h2>
+            <p class="text-muted">@Html.DisplayFor(model => model.Position)</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <h4 class="mb-3">Job Details</h4>
+            <div class="detail-section">
+                <p class="detail-label">Employee ID</p>
+                <p class="detail-value">@Html.DisplayFor(model => model.EID)</p>
+            </div>
+            <div class="detail-section">
+                <p class="detail-label">Department</p>
+                <p class="detail-value">@Html.DisplayFor(model => model.Department)</p>
+            </div>
+            <div class="detail-section">
+                <p class="detail-label">Employment Type</p>
+                <p class="detail-value">@Html.DisplayFor(model => model.EmpType)</p>
+            </div>
+            <div class="detail-section">
+                <p class="detail-label">Join Date</p>
+                <p class="detail-value">@Model.JoinDate.ToString("dd MMMM, yyyy")</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <h4 class="mb-3">Personal & Contact</h4>
+            <div class="detail-section">
+                <p class="detail-label">Email Address</p>
+                <p class="detail-value">@Html.DisplayFor(model => model.Email)</p>
+            </div>
+            <div class="detail-section">
+                <p class="detail-label">Phone</p>
+                <p class="detail-value">@Html.DisplayFor(model => model.Phone)</p>
+            </div>
+            <div class="detail-section">
+                <p class="detail-label">Date of Birth</p>
+                <p class="detail-value">@Model.DoB.ToString("dd MMMM, yyyy")</p>
+            </div>
+            <div class="detail-section">
+                <p class="detail-label">Address</p>
+                <p class="detail-value">@Html.DisplayFor(model => model.Address)</p>
+            </div>
+        </div>
+    </div>
+
+    <hr />
+
+    <div class="mt-4">
+        @Html.ActionLink("Back", "Index", null, new { @class = "btn btn-link" })
+    </div>
+</div>
